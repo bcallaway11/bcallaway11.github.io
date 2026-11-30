@@ -1,14 +1,18 @@
 Description of `house`
 
-Source: I got this data from the `rddtools` package and just changed the names of the columns in the data.  It originally comes from Lee, David S. "Randomized experiments from non-random selection in US House elections." Journal of Econometrics 142.2 (2008): 675-697.
+Source: This data comes from the `rddtools` package (with the columns renamed). It originally comes from Lee, David S. "Randomized experiments from non-random selection in US House elections." Journal of Econometrics 142.2 (2008): 675-697.
 
-The data contains 6558 observations of Democratic vote shares in House of Representatives elections from 1946 to 1998
+The data contains 6558 observations on Democratic candidates in elections for the U.S. House of Representatives from 1946 to 1998. Each observation contains the result of the election in a congressional district along with the result of the previous election (2 years earlier) in the same district.
 
 The following variables are included:
 
-- Dmargin1 -- The Democratic "margin of victory" in the election 2 years ago (if it is positive,
-              it indicates that the Democratic candidate won the election; if it is negative,
-	      it indicates that the Democratic candidate won the election
-- Dmargin2 -- The Democratic "margin of victory" in the current election  (if it is positive,
-              it indicates that the Democratic candidate won the election; if it is negative,
-	      it indicates that the Democratic candidate won the election
+- dem_margin_previous -- The Democratic "margin of victory" in the previous election (2 years
+                         earlier).  It ranges from -1 to 1.  If it is positive, the Democratic
+                         candidate won the previous election (so the Democrat is the incumbent
+                         in the current election); if it is negative, the Democratic candidate
+                         lost the previous election.
+- dem_share_current   -- The Democratic vote share in the current election.  It ranges from 0 to
+                         1 (e.g., 0.55 means the Democratic candidate received 55% of the vote).
+
+Note that the two variables are measured on different scales: dem_margin_previous is a margin
+of victory (centered at 0), while dem_share_current is a vote share (between 0 and 1).
